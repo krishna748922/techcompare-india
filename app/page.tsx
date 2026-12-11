@@ -79,11 +79,11 @@ export default function Home() {
         </div>
         <div className="product-grid">
           {visible.map(p=><article className="product-card" key={p.id}>
-            <div className={"product-visual "+p.tone}><span className="product-tag">{p.tag}</span><span className="product-emoji">{p.icon}</span><span className="visual-caption">{p.brand.toUpperCase()}</span></div>
+            <div className={"product-visual "+p.tone}><span className="product-tag">{p.tag}</span>{p.imageUrl?<img className="product-photo" src={p.imageUrl} alt={p.name}/>:<span className="product-emoji">{p.icon}</span>}<span className="visual-caption">{p.brand.toUpperCase()}</span></div>
             <div className="product-info"><div className="product-brand">{p.brand} · {p.category}</div><h3>{p.name}</h3>
               <div className="spec-list">{p.specs.slice(0,3).map(s=><span key={s.label}><b>{s.label}:</b> {s.value}</span>)}</div>
-              <div className="product-bottom"><div><span className="price-label">Indicative demo price</span><strong className="price">{money(p.price)}</strong>{p.oldPrice&&<del>{money(p.oldPrice)}</del>}</div><span className="rating">★ {p.rating}</span></div>
-              <button className={"compare-button "+(selected.includes(p.id)?"is-added":"")} onClick={()=>toggle(p.id)} aria-pressed={selected.includes(p.id)}>{selected.includes(p.id)?"✓ Added to compare":"+ Compare product"}</button>
+              <div className="product-bottom"><div><span className="price-label">{p.affiliateUrl?"Listed offer price":"Indicative demo price"}</span><strong className="price">{money(p.price)}</strong>{p.oldPrice&&<del>{money(p.oldPrice)}</del>}</div><span className="rating">★ {p.rating}</span></div>
+              <div className="product-actions">{p.affiliateUrl&&<a className="buy-button" href={p.affiliateUrl} target="_blank" rel="noopener noreferrer sponsored">Buy Now ↗</a>}<button className={"compare-button "+(selected.includes(p.id)?"is-added":"")} onClick={()=>toggle(p.id)} aria-pressed={selected.includes(p.id)}>{selected.includes(p.id)?"✓ Added to compare":"+ Compare"}</button></div>
             </div>
           </article>)}
           {visible.length===0&&<div className="empty-state">No products match these filters. Try a different search or reset your budget.</div>}
